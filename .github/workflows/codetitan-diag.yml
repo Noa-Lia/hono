@@ -1,0 +1,18 @@
+name: CodeTitan Diag
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: Noa-Lia/codetitan-action@v1-test
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          fail-on-severity: none
