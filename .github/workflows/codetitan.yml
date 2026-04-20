@@ -12,10 +12,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: Noa-Lia/codetitan-action@v1
+      - id: analyze
+        uses: Noa-Lia/codetitan-action@v1
         with:
           fail-on-severity: none
           changed-only: 'false'
           github-token: ${{ secrets.GITHUB_TOKEN }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Dump report
+        if: always()
+        run: cat "${{ steps.analyze.outputs.report-path }}" | head -1000
